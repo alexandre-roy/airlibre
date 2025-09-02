@@ -11,6 +11,8 @@
     <meta name="author" content="" />
     <link rel="icon" href="/docs/4.0/assets/img/favicons/favicon.ico" />
 
+    {% block title %} {% endblock %}
+
     <link
       rel="canonical"
       href="https://getbootstrap.com/docs/4.0/examples/starter-template/"
@@ -29,25 +31,16 @@
         <ul class="navbar-nav mr-auto">
           <li class="nav-item active">
             <a class="nav-link" href="{% url 'index' %}"
-              >Accueil <span class="sr-only">(current)</span></a
+              >AirLibre<span class="sr-only">(current)</span></a
             >
           </li>
         </ul>
-        <form class="form-inline my-2 my-lg-0">
-          <input
-            class="form-control mr-sm-2"
-            type="text"
-            placeholder="Rechercher"
-            aria-label="Rechercher"
-          />
-          <button class="btn btn-outline-success my-2 my-sm-0" type="submit">
-            Rechercher
-          </button>
-        </form>
+        {% block nav %} {% endblock %}
       </div>
     </nav>
 
     <main role="main" class="container">
+      {% block h1 %} {% endblock %}
     </main>
     <!-- /.container -->
   </body>
