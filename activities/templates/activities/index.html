@@ -1,6 +1,6 @@
 {% extends "activities/base.html" %} {% block title %}
 
-<title>AirLibre | Accueil</title>
+<title>AirLibre | Activités à venir</title>
 
 {% endblock %} {% block nav %}
 
@@ -20,5 +20,30 @@
 {% endblock %} {% block h1 %}
 
 <h1 class="pt-5 my-4 text-center">Activités à venir</h1>
+
+{% endblock %} {% block main %}
+
+<div class="container">
+  {% for activity in activities %}
+    <div class="row justify-content-center mb-4">
+      <div class="col-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ activity.title }}</h5>
+            <p class="card-text">
+              <strong>Ville :</strong> {{ activity.location_city }}<br>
+              <strong>Catégorie :</strong> {{ activity.category.name }}<br>
+              <strong>Date et heure :</strong> {{ activity.start_time }}<br>
+              <strong>Organisateur :</strong> {{ activity.proposer.username }}
+            </p>
+          </div>
+          <div class="card-footer text-center">
+            <a href="{% url 'details_activite' activity.pk %}" class="btn btn-primary">Voir plus de détails</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
 
 {% endblock %}

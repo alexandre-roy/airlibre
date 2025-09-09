@@ -2,4 +2,32 @@
 
 <title>AirLibre | Détails</title>
 
-{% endblock %} 
+{% endblock %} {% block h1 %}
+
+<h1 class="pt-5 my-4 text-center">Détails de l'activité {{ activity.id }}</h1>
+
+{% endblock %} {% block main %}
+
+<div class="container">
+    <div class="row justify-content-center mb-4">
+      <div class="col-8">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ activity.title }}</h5>
+            <p class="card-text">
+              <strong>Description :</strong> {{ activity.description }}<br>
+              <strong>Catégorie :</strong> {{ activity.category }}<br>
+              <strong>Ville :</strong> {{ activity.location_city }}<br>
+              <strong>Qualité de l'air :</strong> À VENIR...<br>
+              <strong>Date et heure de début :</strong> {{ activity.start_time }}<br>
+              <strong>Date et heure de fin :</strong> {{ activity.end_time }}<br>
+              <strong>Organisateur :</strong> {{ activity.proposer.username }}<br>
+              <strong>Participants :</strong> À VENIR...
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>
+
+{% endblock %}
