@@ -18,11 +18,11 @@
               <strong>Description :</strong> {{ activity.description }}<br>
               <strong>Catégorie :</strong> {{ activity.category }}<br>
               <strong>Ville :</strong> {{ activity.location_city }}<br>
-              <strong>Qualité de l'air :</strong> À VENIR...<br>
+              <strong>Qualité de l'air :</strong> {{ air_quality }}<br>
               <strong>Date et heure de début :</strong> {{ activity.start_time }}<br>
               <strong>Date et heure de fin :</strong> {{ activity.end_time }}<br>
               <strong>Organisateur :</strong> {{ activity.proposer.username }}<br>
-              <strong>Participants :</strong> À VENIR...
+              <strong>Participants :</strong> {{ attendees }}
             </p>
           </div>
         </div>

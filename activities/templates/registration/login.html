@@ -1,0 +1,17 @@
+{% extends "activities/base.html" %} {% block title %}
+
+<title>Airlibre | Connexion</title>
+
+{% endblock %} {% block h1 %}
+
+<h1 class="pt-5 my-4 text-center">Connexion</h1>
+
+{% endblock %} {% block main %}
+
+<form action="" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Envoyer">
+</form>
+
+{% endblock %}
