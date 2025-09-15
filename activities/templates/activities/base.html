@@ -20,7 +20,7 @@
 
     <!-- Bootstrap core CSS -->
     <link
-      href="{% static 'activities/styles/bootstrap.min.css' %}"
+      href="{% static 'activities/styles/styles.css' %}"
       rel="stylesheet"
     />
   </head>
@@ -31,19 +31,19 @@
         <ul class="navbar-nav mr-auto">
           <li class="nav-item active">
             <a class="nav-link" href="{% url 'index' %}"
-              >AirLibre<span class="sr-only">(current)</span></a
+              >AirLibre<span class="sr-only"></span></a
             >
           </li>
         </ul>
         <ul class="navbar-nav ml-auto">
           <li class="nav-item active ml-auto">
             <a class="nav-link" href="{% url 'login' %}"
-              >Se connecter<span class="sr-only">(current)</span></a
+              >Se connecter<span class="sr-only"></span></a
             >
           </li>
           <li class="nav-item active ml-auto">
             <a class="nav-link" href="{% url 'inscription' %}"
-              >S'inscrire<span class="sr-only">(current)</span></a
+              >S'inscrire<span class="sr-only"></span></a
             >
           </li>
         </ul>
