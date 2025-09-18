@@ -8,10 +8,20 @@
 
 {% endblock %} {% block main %}
 
-<form action="" method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <input type="submit" value="Envoyer">
-</form>
+<div class="row justify-content-center mb-4">
+  <form method="post" class="col-4">
+    {% csrf_token %} {% for field in form %}
+    <div class="mb-3">
+      {{ field.label_tag }} {{ field }} {% for error in field.errors %}
+      <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+    <div class="d-flex justify-content-between">
+      <a href="{% url 'inscription' %}" class="btn btn-link">S'inscrire</a>
+      <input class="btn btn-primary" type="submit" value="Envoyer" />
+    </div>
+  </form>
+</div>
 
 {% endblock %}

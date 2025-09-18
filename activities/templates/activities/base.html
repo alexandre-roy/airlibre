@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -9,16 +9,10 @@
     />
     <meta name="description" content="" />
     <meta name="author" content="" />
-    <link rel="icon" href="/docs/4.0/assets/img/favicons/favicon.ico" />
+    <link rel="icon" href="" />
 
     {% block title %} {% endblock %}
 
-    <link
-      rel="canonical"
-      href="https://getbootstrap.com/docs/4.0/examples/starter-template/"
-    />
-
-    <!-- Bootstrap core CSS -->
     <link
       href="{% static 'activities/styles/styles.css' %}"
       rel="stylesheet"
@@ -28,14 +22,14 @@
   <body>
     <nav class="navbar navbar-expand-md navbar-light bg-light fixed-top">
       <div class="collapse navbar-collapse" id="navbarsExampleDefault">
-        <ul class="navbar-nav mr-auto">
+        <ul class="navbar-nav me-auto">
           <li class="nav-item active">
             <a class="nav-link" href="{% url 'index' %}"
-              >AirLibre<span class="sr-only"></span></a
+              >Repxp<span class="sr-only"></span></a
             >
           </li>
         </ul>
-        <ul class="navbar-nav ml-auto">
+        <ul class="navbar-nav ms-auto">
           <li class="nav-item active ml-auto">
             <a class="nav-link" href="{% url 'login' %}"
               >Se connecter<span class="sr-only"></span></a
@@ -50,8 +44,12 @@
       </div>
     </nav>
 
-    <main role="main" class="container">
-      {% block h1 %} {% endblock %} {% block main %} {% endblock %}
+    <main role="main" class="container mt-5">
+      {% block main %} {% endblock %}
     </main>
   </body>
+
+  <footer class="text-center mt-5">
+        <p>&copy; 2025 Alexandre Roy TP1 - Django</p>
+</footer>
 </html>

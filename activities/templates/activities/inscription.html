@@ -2,4 +2,23 @@
 
 <title>Airlibre | Inscription</title>
 
+{% endblock %} {% block main %}
+
+<h1 class="pt-5 my-4 text-center">Inscription</h1>
+
+<div class="row justify-content-center mb-4">
+  <form method="post" class="col-4">
+    {% csrf_token %} {% for field in form %}
+    <div class="mb-3">
+      {{ field.label_tag }} {{ field }} {% for error in field.errors %}
+      <div class="text-danger small">{{ error }}</div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+    <div class="d-flex justify-content-between">
+        <input type="reset" class="btn btn-danger" value="Effacer" />
+        <input type="submit" class="btn btn-primary" value="Envoyer" />
+    </div>
+  </form>
+</div>
 {% endblock %}
