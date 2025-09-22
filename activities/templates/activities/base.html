@@ -33,7 +33,7 @@
             <div>
               {% for message in messages %}
               <div
-                class="alert {% if message.tags == 'error' %}alert-danger{% elif message.tags == 'success'%}alert-success{% endif %} px-2 py-1 m-0"
+                class="alert {% if message.tags == 'error' %}alert-danger{% elif message.tags == 'success'%}alert-primary{% endif %} px-2 py-1 m-0"
               >
                 {{ message }}
               </div>
@@ -75,7 +75,7 @@
           <li class="nav-item me-3">
             <form method="post" action="{% url 'logout' %}">
               {% csrf_token %}
-              <button type="submit" class="btn btn-link fw-semibold">
+              <button type="submit" class="btn btn-danger">
                 Se déconnecter
               </button>
             </form>
