@@ -14,42 +14,90 @@
     {% block title %} {% endblock %}
 
     <link
-      href="{% static 'activities/styles/styles.css' %}"
+      href="{% static 'activities/styles/bootstrap.css' %}"
       rel="stylesheet"
     />
   </head>
 
-  <body>
+  <body class="d-flex flex-column min-vh-100">
     <nav class="navbar navbar-expand-md navbar-light bg-light fixed-top">
       <div class="collapse navbar-collapse" id="navbarsExampleDefault">
         <ul class="navbar-nav me-auto">
           <li class="nav-item active">
             <a class="nav-link" href="{% url 'index' %}"
-              >Repxp<span class="sr-only"></span></a
-            >
+              >AirLibre<span class="sr-only"></span
+            ></a>
+          </li>
+          <li>
+            {% if messages %}
+            <div>
+              {% for message in messages %}
+              <div
+                class="alert {% if message.tags == 'error' %}alert-danger{% elif message.tags == 'success'%}alert-success{% endif %} px-2 py-1 m-0"
+              >
+                {{ message }}
+              </div>
+              {% endfor %}
+            </div>
+            {% endif %}
           </li>
         </ul>
         <ul class="navbar-nav ms-auto">
-          <li class="nav-item active ml-auto">
-            <a class="nav-link" href="{% url 'login' %}"
-              >Se connecter<span class="sr-only"></span></a
-            >
+          {% if user.is_authenticated %}
+          <li class="nav-item d-flex align-items-center">
+            <a class="nav-link" href="{% url 'nouvelle_activite' %}"
+              >Proposer une activité<span class="sr-only"></span
+            ></a>
           </li>
-          <li class="nav-item active ml-auto">
-            <a class="nav-link" href="{% url 'inscription' %}"
-              >S'inscrire<span class="sr-only"></span></a
+          <li class="nav-item d-flex align-items-center me-3">
+            <a
+              class="nav-link p-0 mt-1"
+              href="{% url 'profil' %}?user={{ user.username }}"
             >
+              {% if user.avatar %}
+              <img
+                src="{{ user.avatar.url }}"
+                alt="user_pfp"
+                class="border border-dark rounded me-1"
+                style="width: 30px; height: 30px; object-fit: cover"
+              />
+              {% else %}
+              <img
+                src="../../../media/images/default_pfp.png"
+                alt="default_pfp"
+                class="border border-dark rounded me-1"
+                style="width: 30px; height: 30px; object-fit: cover"
+                href="{% url 'profil' %}?user={{ user.username }}"
+              />
+              {% endif %} {{ user.username }}
+            </a>
           </li>
+          <li class="nav-item me-3">
+            <form method="post" action="{% url 'logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-link fw-semibold">
+                Se déconnecter
+              </button>
+            </form>
+          </li>
+          {% else %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'connexion' %}">Se connecter</a>
+          </li>
+          <li class="nav-item me-3">
+            <a class="nav-link" href="{% url 'inscription' %}">S'inscrire</a>
+          </li>
+          {% endif %}
         </ul>
       </div>
     </nav>
 
-    <main role="main" class="container mt-5">
+    <main role="main" class="container mt-5 flex-fill">
       {% block main %} {% endblock %}
     </main>
   </body>
 
-  <footer class="text-center mt-5">
-        <p>&copy; 2025 Alexandre Roy TP1 - Django</p>
-</footer>
+  <footer class="text-center my-3">
+    <p>&copy; 2025 Alexandre Roy TP1 - Django</p>
+  </footer>
 </html>

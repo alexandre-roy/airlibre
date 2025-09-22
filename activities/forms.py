@@ -1,82 +1,141 @@
 """Formulaires du site"""
 
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm, UserChangeForm
 from django import forms
-from .models import User, Category
+from .models import User, Activity, Category
 
-class InscriptionForm(forms.Form):
-    """Formulaire pour s'inscrire"""
-    nom_utilisateur = forms.CharField(
-        widget=forms.TextInput(attrs={'class': 'form-control w-100'}),
+
+class ConnexionForm(AuthenticationForm):
+    """Formulaire d'authentification"""
+
+    username = forms.CharField(
         label="Nom d'utilisateur",
-        required=True
-    )
-    mot_de_passe = forms.CharField(
-        widget=forms.PasswordInput(attrs={'class': 'form-control w-100'}),
-        label="Mot de passe",
-        required=True
-    )
-    mot_de_passe_2 = forms.CharField(
-        widget=forms.PasswordInput(attrs={'class': 'form-control w-100'}),
-        label="Confirmer le mot de passe",
-        required=True
-    )
-
-    def clean_utilisateur(self):
-        """Validation du nom d'utilisateur"""
-        nom_utilisateur = self.cleaned_data['nom_utilisateur']
-        if User.objects.filter(username=nom_utilisateur).exists():
-            raise forms.ValidationError("Ce nom d'utilisateur est déja pris.")
-        return nom_utilisateur
-
-    def clean_password(self):
-        """Vérification du mot de passe"""
-        cleaned_data = super().clean()
-        mot_de_passe = cleaned_data.get("mot_de_passe")
-        mot_de_passe_2 = cleaned_data.get("mot_de_passe_2")
-
-        if mot_de_passe and mot_de_passe != mot_de_passe_2:
-            raise forms.ValidationError("Les mots de passe ne correspondent pas.")
-        return cleaned_data
-
-    def clean(self):
-        """Vérifications globales"""
-
-
-class ActiviteForm(forms.Form):
-    """Formulaire pour créer une activité"""
-    titre = forms.CharField(
-        widget=forms.TextInput(
-            attrs={'class': 'form-control w-100', 'placeholder' : 'ex. Monter le Mont-Sainte-Anne'}
-        ),
-        label="Titre",
-        required=True
-    )
-    description = forms.CharField(
-        widget=forms.Textarea(
-            attrs={'class': 'form-control w-100', 'rows': 4,
-                   'placeholder' : 'ex. Randonnée dans les sentiers de la montagne'}
-        ),
-        label="Description",
+        widget=forms.TextInput(attrs={"class": "form-control w-100"}),
         required=True,
     )
-    ville = forms.CharField(
-        widget=forms.TextInput(
-            attrs={'class': 'form-control w-100', 'placeholder' : 'ex. Beaupré'}
-        ),
-        label="Ville",
-        required=True
+    password = forms.CharField(
+        label="Mot de passe",
+        widget=forms.PasswordInput(attrs={"class": "form-control w-100"}),
+        required=True,
     )
-    categorie = forms.ModelChoiceField(
+
+    class Meta:
+        """Classe meta pour la connexion"""
+
+        model = User
+        fields = ("username", "password")
+
+
+class InscriptionForm(UserCreationForm):
+    """Formulaire d'inscription"""
+
+    username = forms.CharField(
+        label="Nom d'utilisateur",
+        widget=forms.TextInput(attrs={"class": "form-control w-100"}),
+        required=True,
+    )
+    password1 = forms.CharField(
+        label="Mot de passe",
+        widget=forms.PasswordInput(attrs={"class": "form-control w-100"}),
+        required=True,
+    )
+    password2 = forms.CharField(
+        label="Confirmer le mot de passe",
+        widget=forms.PasswordInput(attrs={"class": "form-control w-100"}),
+        required=True,
+    )
+
+    class Meta:
+        """Classe meta pour l'inscription"""
+
+        model = User
+        fields = ("username", "password1", "password2")
+
+    def save(self, commit=True):
+        user = super().save(commit=False)
+        user.username = self.cleaned_data["username"]
+        user.password1 = self.cleaned_data["password1"]
+        user.password2 = self.cleaned_data["password2"]
+        if commit:
+            user.save()
+        return user
+
+
+class ModificationForm(UserChangeForm):
+    """Formulaire pour modifier son profil"""
+
+    password = None
+
+    class Meta:
+        """Classe meta pour la modification"""
+
+        model = User
+        fields = ("avatar", "first_name", "last_name", "email", "bio")
+        widgets = {
+            "avatar": forms.FileInput(attrs={"class": "form-control w-100", "accept" : "image/*"}),
+            "first_name": forms.TextInput(
+                attrs={"class": "form-control w-100", "placeholder": "ex. John"}
+            ),
+            "last_name": forms.TextInput(
+                attrs={"class": "form-control w-100", "placeholder": "ex. Smith"}
+            ),
+            "email": forms.TextInput(
+                attrs={
+                    "class": "form-control w-100",
+                    "placeholder": "ex. johnsmith@mail.com",
+                }
+            ),
+            "bio": forms.Textarea(
+                attrs={
+                    "class": "form-control w-100",
+                    "rows": 4,
+                    "placeholder": "ex. Passionné de plein air et de vélo!",
+                }
+            ),
+        }
+
+
+class ActiviteForm(forms.ModelForm):
+    """Formulaire pour créer une activité"""
+    category = forms.ModelChoiceField(
         queryset=Category.objects.all(), # pylint: disable=no-member
-        widget=forms.Select(attrs={'class': 'form-select'}),
-        label="Catégorie",
+        widget=forms.Select(attrs={"class": "form-select"}),
+        required=False
     )
-    date_heure_debut = forms.DateTimeField(
-        widget=forms.DateTimeInput(attrs={'type': 'datetime-local', 'class': 'form-control'}),
-        label="Date et heure de début"
-    )
-    date_heure_fin = forms.DateTimeField(
-        widget=forms.DateTimeInput(attrs={'type': 'datetime-local', 'class': 'form-control'}),
-        label="Date et heure de fin"
-    )
-    
+
+    class Meta:
+        """Classe meta pour une nouvelle activité"""
+
+        model = Activity
+        fields = (
+            "title",
+            "description",
+            "location_city",
+            "category",
+            "start_time",
+            "end_time",
+        )
+        widgets = {
+            "title": forms.TextInput(
+                attrs={
+                    "class": "form-control w-100",
+                    "placeholder": "ex. Monter le Mont-Sainte-Anne",
+                }
+            ),
+            "description": forms.Textarea(
+                attrs={
+                    "class": "form-control w-100",
+                    "rows": 4,
+                    "placeholder": "ex. Randonnée dans les sentiers de la montagne",
+                }
+            ),
+            "location_city": forms.TextInput(
+                attrs={"class": "form-control w-100", "placeholder": "ex. Beaupré"}
+            ),
+            "start_time": forms.DateTimeInput(
+                attrs={"type": "datetime-local", "class": "form-control"}
+            ),
+            "end_time": forms.DateTimeInput(
+                attrs={"type": "datetime-local", "class": "form-control"}
+            ),
+        }

@@ -2,4 +2,124 @@
 
 <title>Airlibre | Profil</title>
 
-{% endblock %}
+{% endblock %} {% block main %}
+
+<h1 class="pt-4 my-4 text-center">Détails du profil</h1>
+
+<div class="container">
+  <div class="row justify-content-center mb-4">
+    <div class="col-6">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
+            <h5 class="card-title align-content-center">{{ profil.username }}</h5>
+            {% if user.avatar %}
+            <img
+              src="{{ profil.avatar.url }}"
+              alt="user_pfp"
+              class="border border-dark"
+              style="width: 50px; height: 50px; border-radius: 10px;"
+            />
+            {% else %}
+            <img
+              src="../../../media/images/default_pfp.png"
+              alt="dafault_pfp"
+              class="border border-dark"
+              style="width: 50px; height: 50px; border-radius: 10px;"
+            />
+            {% endif %}
+          </div>
+
+          <p class="card-text">
+            <strong>Nom complet :</strong> {{ profil.first_name }} {{ profil.last_name }}<br />
+            <strong>Courriel :</strong> {{ profil.email }}<br />
+            <strong>Biographie :</strong> {{ profil.bio }}<br />
+          </p>
+        </div>
+        {% if user.username == profil.username %}
+        <div
+          class="card-footer text-center d-flex justify-content-center gap-2"
+        >
+          <a href="{% url 'modification_profil' %}" class="btn btn-primary"
+            >Mofifier</a
+          >
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-6">
+      <h3 class="my-4 text-center">Activités proposés</h3>
+      {% if activites_proposes %}
+      {% for activity in activites_proposes %}
+      <div class="row justify-content-center mb-4">
+        <div class="col-10">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <h5 class="card-title">{{ activity.title }}</h5>
+                <p>{{ activity.start_time }}</p>
+              </div>
+
+              <p class="card-text">
+                <strong>Ville :</strong> {{ activity.location_city }}<br />
+                <strong>Catégorie :</strong> {{ activity.category.name }}<br />
+                <strong>Organisateur :</strong> {{ activity.proposer.username }}
+              </p>
+            </div>
+            <div class="card-footer text-center">
+              <a
+                href="{% url 'details_activite' activity.pk %}"
+                class="btn btn-primary"
+                >Voir plus de détails</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      {% else %}
+      <p class="text-center">---</p>
+      {% endif %}
+    </div>
+
+    <div class="col-6">
+      <h3 class="my-4 text-center">Inscriptions</h3>
+      {% if activites_inscriptions %}
+      {% for activity in activites_inscriptions %}
+      <div class="row justify-content-center mb-4">
+        <div class="col-10">
+          <div class="card h-100">
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <h5 class="card-title">{{ activity.title }}</h5>
+                <p>{{ activity.start_time }}</p>
+              </div>
+
+              <p class="card-text">
+                <strong>Ville :</strong> {{ activity.location_city }}<br />
+                <strong>Catégorie :</strong> {{ activity.category.name }}<br />
+                <strong>Organisateur :</strong> {{ activity.proposer.username }}
+              </p>
+            </div>
+            <div class="card-footer text-center">
+              <a
+                href="{% url 'details_activite' activity.pk %}"
+                class="btn btn-primary"
+                >Voir plus de détails</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      {% else %}
+      <p class="text-center">---</p>
+      {% endif %}
+    </div>
+  </div>
+
+  {% endblock %}
+</div>

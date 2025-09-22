@@ -2,4 +2,32 @@
 
 <title>Airlibre | Modification du profil</title>
 
+{% endblock %} {% block main %}
+
+<h1 class="pt-4 mt-4 mb-2 text-center">Modification du profil</h1>
+
+<div class="row justify-content-center mb-4">
+  <form method="post" class="col-4" enctype="multipart/form-data" novalidate>
+    {% csrf_token %} {% for field in form %}
+    <div class="form-group mb-3">
+      {{ field.label_tag }} {{ field }} {% if field.errors %}
+      <div class="text-danger small">
+        {% for error in field.errors %} {{ error }}<br />
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+    {% if form.non_field_errors %}
+    {% for error in form.non_field_errors %}
+    <div class="text-danger small">{{ error }}</div>
+    {% endfor %}
+    {% endif %}
+    <div class="d-flex justify-content-between">
+      <input type="reset" class="btn btn-warning" value="Effacer" />
+      <input type="submit" class="btn btn-primary" value="Mofifier" />
+    </div>
+  </form>
+</div>
+
 {% endblock %}

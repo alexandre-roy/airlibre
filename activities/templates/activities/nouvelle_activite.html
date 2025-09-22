@@ -4,20 +4,28 @@
 
 {% endblock %} {% block main %}
 
-<h1 class="pt-5 my-4 text-center">Création d'une activité</h1>
+<h1 class="pt-4 mt-4 mb-2 text-center">Création d'une activité</h1>
 
 <div class="row justify-content-center mb-4">
-  <form method="post" class="col-4">
+  <form method="post" class="col-4" novalidate>
     {% csrf_token %} {% for field in form %}
-    <div class="mb-3">
-      {{ field.label_tag }} {{ field }} {% for error in field.errors %}
-      <div class="text-danger small">{{ error }}</div>
-      {% endfor %}
+    <div class="form-group mb-3">
+      {{ field.label_tag }} {{ field }} {% if field.errors %}
+      <div class="text-danger small">
+        {% for error in field.errors %} {{ error }}<br />
+        {% endfor %}
+      </div>
+      {% endif %}
     </div>
     {% endfor %}
+    {% if form.non_field_errors %}
+    {% for error in form.non_field_errors %}
+    <div class="text-danger small">{{ error }}</div>
+    {% endfor %}
+    {% endif %}
     <div class="d-flex justify-content-between">
-        <input type="reset" class="btn btn-danger" value="Effacer" />
-        <input type="submit" class="btn btn-primary" value="Envoyer" />
+      <input type="reset" class="btn btn-warning" value="Effacer" />
+      <input type="submit" class="btn btn-primary" value="Envoyer" />
     </div>
   </form>
 </div>

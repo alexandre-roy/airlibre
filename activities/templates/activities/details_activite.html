@@ -4,28 +4,68 @@
 
 {% endblock %} {% block main %}
 
-<h1 class="pt-5 my-4 text-center">Détails de l'activité {{ activity.id }}</h1>
+<h1 class="pt-4 my-4 text-center">Détails de l'activité {{ activity.id }}</h1>
 
 <div class="container">
-    <div class="row justify-content-center mb-4">
-      <div class="col-8">
-        <div class="card h-100">
-          <div class="card-body">
+  <div class="row justify-content-center mb-4">
+    <div class="col-8">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between">
             <h5 class="card-title">{{ activity.title }}</h5>
-            <p class="card-text">
-              <strong>Description :</strong> {{ activity.description }}<br>
-              <strong>Catégorie :</strong> {{ activity.category }}<br>
-              <strong>Ville :</strong> {{ activity.location_city }}<br>
-              <strong>Qualité de l'air :</strong> {{ air_quality }}<br>
-              <strong>Date et heure de début :</strong> {{ activity.start_time }}<br>
-              <strong>Date et heure de fin :</strong> {{ activity.end_time }}<br>
-              <strong>Organisateur :</strong> {{ activity.proposer.username }}<br>
-              <strong>Participants :</strong> {{ attendees }}
-            </p>
+            <p>{{ activity.start_time }} - {{ activity.end_time }}</p>
           </div>
+
+          <p class="card-text">
+            <strong>Ville :</strong> {{ activity.location_city }}<br />
+            <strong>Catégorie :</strong> {{ activity.category }}<br />
+            <strong>Organisateur : </strong
+            ><a
+              class="fw-normal"
+              href="{% url 'profil' %}?user={{ activity.proposer.username }}"
+              >{{ activity.proposer.username }}</a
+            ><br />
+            <strong>Participants :</strong> {{ attendees }}<br />
+            <strong>Qualité de l'air :</strong> {{ air_quality }}<br />
+            <strong>Description :</strong> {{ activity.description }}
+          </p>
         </div>
+        {% if user.is_authenticated %}
+        <div
+          class="card-footer text-center d-flex justify-content-center gap-2"
+        >
+          <form method="post" novalidate>
+            {% csrf_token %}
+            <button
+              type="submit"
+              name="desinscription"
+              class="btn btn-danger {% if user == activity.proposer or user not in activity.attendees.all %} disabled {% endif %}"
+            >
+              Se désinscrire
+            </button>
+          </form>
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+            <button
+              type="submit"
+              name="inscription"
+              class="btn btn-primary {% if user == activity.proposer or user in activity.attendees.all %} disabled {% endif %}"
+            >
+              S'inscrire
+            </button>
+          </form>
+        </div>
+        {% else %}
+        <div class="card-footer text-center">
+          <a class="btn btn-primary" href="{% url 'connexion' %}"
+            >Se connecter pour s'inscrire</a
+          >
+        </div>
+        {% endif %}
       </div>
     </div>
+  </div>
 </div>
 
 {% endblock %}
