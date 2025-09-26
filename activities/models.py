@@ -29,7 +29,6 @@ class Category(models.Model):
     """Tableau des catégories"""
 
     name = models.CharField(
-        blank=False,
         verbose_name="Nom de la catégorie",
         unique=True,
         validators=[MaxLengthValidator(100)],
@@ -51,22 +50,21 @@ class Activity(models.Model):
 
     title = models.CharField(
         verbose_name="Titre",
-        blank=False,
         validators=[MinLengthValidator(5), MaxLengthValidator(200)],
     )
     description = models.CharField(
-        verbose_name="Description", blank=False, validators=[MinLengthValidator(10)]
+        verbose_name="Description", validators=[MinLengthValidator(10)]
     )
     location_city = models.CharField(
         verbose_name="Ville",
-        blank=True,
         validators=[MinLengthValidator(2), MaxLengthValidator(100)],
     )
     start_time = models.DateTimeField(
         verbose_name="Date et heure de début",
-        blank=False,
     )
-    end_time = models.DateTimeField(verbose_name="Date et heure de fin", blank=False)
+    end_time = models.DateTimeField(
+        verbose_name="Date et heure de fin"
+    )
     proposer = models.ForeignKey(
         User,
         on_delete=models.CASCADE,
@@ -82,6 +80,7 @@ class Activity(models.Model):
         related_name="activities",
         verbose_name="Catégorie",
         null=True,
+        blank=True
     )
 
     class Meta:

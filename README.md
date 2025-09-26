@@ -19,10 +19,10 @@ Cette application sera un **prototype fonctionnel** d'une vraie application comm
 Ce travail porte sur les aspects suivants du développement d'une application avec le framework **Django** :
 - Architecture **MVC/MVT**
 - Gestion de base de données avec relations
-- **Authentification et autorisation**
-- **Migrations de données**
+- Authentification et autorisation
+- **Migrations de données
 - Utilisation d'un service de données externe (**API de qualité de l'air**)
 - Utilisation de l'administration Django
 - Gestion des médias (**téléversement d'images**)
-- **Pagination et filtres**
+- Pagination et filtres
 - Formulaires avancés et validation

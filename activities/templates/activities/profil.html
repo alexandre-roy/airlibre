@@ -12,26 +12,29 @@
       <div class="card h-100">
         <div class="card-body">
           <div class="d-flex justify-content-between">
-            <h5 class="card-title align-content-center">{{ profil.username }}</h5>
-            {% if user.avatar %}
+            <h5 class="card-title align-content-center">
+              {{ profil.username }}
+            </h5>
+            {% if profil.avatar %}
             <img
               src="{{ profil.avatar.url }}"
               alt="user_pfp"
               class="border border-dark"
-              style="width: 50px; height: 50px; border-radius: 10px;"
+              style="width: 50px; height: 50px; border-radius: 10px"
             />
             {% else %}
             <img
               src="../../../media/images/default_pfp.png"
-              alt="dafault_pfp"
+              alt="default_pfp"
               class="border border-dark"
-              style="width: 50px; height: 50px; border-radius: 10px;"
+              style="width: 50px; height: 50px; border-radius: 10px"
             />
             {% endif %}
           </div>
 
           <p class="card-text">
-            <strong>Nom complet :</strong> {{ profil.first_name }} {{ profil.last_name }}<br />
+            <strong>Nom complet :</strong> {{ profil.first_name }} {{
+            profil.last_name }}<br />
             <strong>Courriel :</strong> {{ profil.email }}<br />
             <strong>Biographie :</strong> {{ profil.bio }}<br />
           </p>
@@ -52,8 +55,7 @@
   <div class="row">
     <div class="col-6">
       <h3 class="my-4 text-center">Activités proposés</h3>
-      {% if activites_proposes %}
-      {% for activity in activites_proposes %}
+      {% if activites_proposes %} {% for activity in activites_proposes %}
       <div class="row justify-content-center mb-4">
         <div class="col-10">
           <div class="card h-100">
@@ -79,16 +81,15 @@
           </div>
         </div>
       </div>
-      {% endfor %}
-      {% else %}
+      {% endfor %} {% else %}
       <p class="text-center">---</p>
       {% endif %}
     </div>
 
     <div class="col-6">
       <h3 class="my-4 text-center">Inscriptions</h3>
-      {% if activites_inscriptions %}
-      {% for activity in activites_inscriptions %}
+      {% if activites_inscriptions %} {% for activity in activites_inscriptions
+      %}
       <div class="row justify-content-center mb-4">
         <div class="col-10">
           <div class="card h-100">
@@ -114,8 +115,7 @@
           </div>
         </div>
       </div>
-      {% endfor %}
-      {% else %}
+      {% endfor %} {% else %}
       <p class="text-center">---</p>
       {% endif %}
     </div>

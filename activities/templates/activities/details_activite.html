@@ -8,12 +8,15 @@
 
 <div class="container">
   <div class="row justify-content-center mb-4">
-    <div class="col-8">
+    <div class="col-6">
       <div class="card h-100">
         <div class="card-body">
           <div class="d-flex justify-content-between">
             <h5 class="card-title">{{ activity.title }}</h5>
-            <p>{{ activity.start_time }} - {{ activity.end_time }}</p>
+            <div class="text-end">
+              <p class="mb-0 pb-0">Du {{ activity.start_time }}</p>
+              <p class="mb-0 pb-0">Jusqu'au {{ activity.end_time }}</p>
+            </div>
           </div>
 
           <p class="card-text">
@@ -39,7 +42,7 @@
             <button
               type="submit"
               name="desinscription"
-              class="btn btn-danger {% if user == activity.proposer or user not in activity.attendees.all %} disabled {% endif %}"
+              class="btn btn-danger {% if user not in activity.attendees.all %} disabled {% endif %}"
             >
               Se désinscrire
             </button>
@@ -50,7 +53,7 @@
             <button
               type="submit"
               name="inscription"
-              class="btn btn-primary {% if user == activity.proposer or user in activity.attendees.all %} disabled {% endif %}"
+              class="btn btn-primary {% if user in activity.attendees.all %} disabled {% endif %}"
             >
               S'inscrire
             </button>

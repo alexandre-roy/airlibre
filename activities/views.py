@@ -13,6 +13,8 @@ from .models import Activity, User, Category
 from .forms import InscriptionForm, ActiviteForm, ConnexionForm, ModificationForm
 
 
+API_KEY = settings.API_KEY
+
 # Create your views here.
 def index(request):
     """Page d'accueil de activities"""
@@ -95,12 +97,11 @@ def details_activite(request, pk):
             activity.save()
             messages.success(request, "Vous êtes maintenant inscris à cette activité !")
         elif "desinscription" in request.POST:
-            if activity.proposer != request.user:
-                activity.attendees.remove(request.user)
-                activity.save()
-                messages.success(
-                    request, "Vous êtes maintenant désinscris à cette activité !"
-                )
+            activity.attendees.remove(request.user)
+            activity.save()
+            messages.success(
+                request, "Vous êtes maintenant désinscris à cette activité !"
+            )
         return redirect("details_activite", pk=pk)
 
     return render(
@@ -119,7 +120,6 @@ def nouvelle_activite(request):
             activite = form.save(commit=False)
             activite.proposer = request.user
             activite.save()
-            activite.attendees.add(request.user)
             form.save()
             messages.success(request, "Activité créée avec succès !")
             return redirect("index")
@@ -164,9 +164,6 @@ def modification_profil(request):
     else:
         form = ModificationForm(instance=request.user)
     return render(request, "activities/modification_profil.html", {"form": form})
-
-
-API_KEY = settings.API_KEY
 
 
 def get_air_quality(city):
