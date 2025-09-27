@@ -33,8 +33,8 @@
           </div>
 
           <p class="card-text">
-            <strong>Nom complet :</strong> {{ profil.first_name }} {{
-            profil.last_name }}<br />
+            <strong>Nom complet :</strong> {{ profil.first_name }}
+            {{ profil.last_name }}<br />
             <strong>Courriel :</strong> {{ profil.email }}<br />
             <strong>Biographie :</strong> {{ profil.bio }}<br />
           </p>
@@ -88,8 +88,8 @@
 
     <div class="col-6">
       <h3 class="my-4 text-center">Inscriptions</h3>
-      {% if activites_inscriptions %} {% for activity in activites_inscriptions
-      %}
+      {% if activites_inscriptions %}
+      {% for activity in activites_inscriptions %}
       <div class="row justify-content-center mb-4">
         <div class="col-10">
           <div class="card h-100">
@@ -115,7 +115,8 @@
           </div>
         </div>
       </div>
-      {% endfor %} {% else %}
+      {% endfor %}
+      {% else %}
       <p class="text-center">---</p>
       {% endif %}
     </div>
